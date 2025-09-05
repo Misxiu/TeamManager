@@ -1,0 +1,23 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class SignCtler{
+- ISignService signService
+- Logger logger
+
++ String signinHandle()
+}
+
+interface ISignService{
++ Msg signinHandleService()
+}
+
+class SignServiceimpl{
+- UserMgrMapper umm;
+- Logger logger
++ Msg signinHandleService()
+}
+
+SignServiceimpl--|>ISignService
+SignCtler --* SignServiceimpl
+@enduml
